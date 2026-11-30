@@ -1,0 +1,38 @@
+=== MARGIN MODEL (home margin) ===
+-- 2026 (in-sample season)
+Baseline: home team by 2                     n=1069 RMSE 16.58 MAE 13.24 bias -0.45 SU-acc 54.9% Brier 0.2478 LogL 0.6887
+v0 live: season SRS only                     n=1069 RMSE 14.92 MAE 11.70 bias -0.45 SU-acc 69.2% Brier 0.2068 LogL 0.6019
+v1 live: 65% season + 35% L5                 n=1069 RMSE 14.91 MAE 11.70 bias -0.55 SU-acc 67.1% Brier 0.2079 LogL 0.6042
+L5 margin only                               n=1069 RMSE 17.06 MAE 13.55 bias -0.75 SU-acc 64.8% Brier 0.2395 LogL 0.7181
+-- 2027 to date (out-of-sample)
+Baseline: home team by 2                     n= 140 RMSE 15.08 MAE 11.91 bias -0.91 SU-acc 51.4% Brier 0.2522 LogL 0.6976
+v0 live: season SRS only                     n= 140 RMSE 14.33 MAE 11.08 bias -0.72 SU-acc 59.3% Brier 0.2266 LogL 0.6464
+v1 live: 65% season + 35% L5                 n= 140 RMSE 14.94 MAE 11.94 bias -0.25 SU-acc 59.3% Brier 0.2375 LogL 0.6799
+L5 margin only                               n= 140 RMSE 17.76 MAE 14.63 bias +0.63 SU-acc 59.3% Brier 0.2761 LogL 0.8472
+
+Fitted on 2026: W5=0.10 REG=0.10 HCA=1.53 B2B=1.76 sigma=14.70
+Fitted model, 2026 (in-sample)               n=1069 RMSE 14.70 MAE 11.50 bias -0.00 SU-acc 69.1% Brier 0.2038 LogL 0.5950
+Fitted model, 2027 (OUT-OF-SAMPLE)           n= 140 RMSE 14.99 MAE 11.70 bias -0.05 SU-acc 61.4% Brier 0.2289 LogL 0.6557
+
+L5-weight sensitivity (2026 RMSE | 2027 RMSE): 0.00:14.74|14.92 0.10:14.70|14.99 0.20:14.72|15.12 0.35:14.87|15.41 0.50:15.17|15.80
+
+Win-prob calibration (fitted, both seasons):
+  model 10%-20%: n=  48 predicted 15.7% actual 18.8%
+  model 20%-30%: n= 107 predicted 25.7% actual 26.2%
+  model 30%-40%: n= 145 predicted 35.5% actual 29.7%
+  model 40%-50%: n= 213 predicted 45.1% actual 44.6%
+  model 50%-60%: n= 216 predicted 55.0% actual 59.7%
+  model 60%-70%: n= 205 predicted 64.6% actual 64.4%
+  model 70%-80%: n= 166 predicted 74.7% actual 80.1%
+  model 80%-90%: n=  92 predicted 84.2% actual 84.8%
+
+Residual SD by |pred margin|: <5: 15.02 (n=562), 5-10: 14.57, >=10: 14.36 (n=269)
+Does model over-predict big favourites? mean(actual-pred)*sign(pred) for |pred|>=8: -1.06 (n=407)
+
+=== TOTALS MODEL ===
+2026 live formula, LG fixed 114.6     RMSE 19.56 MAE 15.63 bias(actual-model) -0.77  SD 19.54
+2026 LG = league avg to date          RMSE 19.54 MAE 15.56 bias(actual-model) +0.42  SD 19.53
+2026 league avg ORtg to date at last game: 115.8, pace 99.3
+2027 live formula, LG fixed 114.6     RMSE 19.77 MAE 15.22 bias(actual-model) -1.15  SD 19.74
+2027 LG = league avg to date          RMSE 19.72 MAE 15.22 bias(actual-model) -1.51  SD 19.67
+2027 league avg ORtg to date at last game: 114.3, pace 98.3
